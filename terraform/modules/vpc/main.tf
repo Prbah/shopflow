@@ -20,9 +20,10 @@ resource "aws_subnet" "public" {
   map_public_ip_on_launch = true
 
   tags = {
-    Name = "${var.project_name}-${var.environment}-public-${count.index + 1}"
-    Type = "public"
-  }
+    Name                                            = "${var.project_name}-${var.environment}-public-${count.index + 1}"
+    Type                                            = "public"
+    "kubernetes.io/cluster/shopflow-production-eks" = "shared"
+    "kubernetes.io/role/elb"                        = "1" }
 }
 
 # Private subnets
@@ -34,9 +35,10 @@ resource "aws_subnet" "private" {
   availability_zone = var.availability_zones[count.index]
 
   tags = {
-    Name = "${var.project_name}-${var.environment}-private-${count.index + 1}"
-    Type = "private"
-  }
+    Name                                            = "${var.project_name}-${var.environment}-private-${count.index + 1}"
+    Type                                            = "private"
+    "kubernetes.io/cluster/shopflow-production-eks" = "shared"
+    "kubernetes.io/role/internal-elb"               = "1" }
 }
 
 resource "aws_internet_gateway" "this" {
