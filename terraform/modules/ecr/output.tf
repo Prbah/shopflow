@@ -1,6 +1,6 @@
 output "repository_urls" {
   description = "ECR repository URLs"
-  value       = {
+  value = {
     for service, repo in aws_ecr_repository.this :
     service => repo.repository_url
   }

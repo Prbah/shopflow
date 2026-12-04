@@ -17,3 +17,7 @@ crash.*.log
 # Terraform variable files (may contain secrets)
 *.tfvars
 *.tfvars.json
+
+# Kubernetes secrets
+deploy/k8s/overlays/*/secret.env
+deploy/k8s/overlays/*/secret.yaml

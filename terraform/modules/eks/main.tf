@@ -10,7 +10,11 @@ resource "aws_eks_cluster" "this" {
   bootstrap_self_managed_addons = false
 
   vpc_config {
-    subnet_ids = var.private_subnet_ids
+    subnet_ids = concat(var.public_subnet_ids, var.private_subnet_ids)
+
+    endpoint_public_access  = true
+    endpoint_private_access = true
+    public_access_cidrs     = ["32.236.80.17/32"]
   }
 
   tags = {
@@ -29,7 +33,7 @@ resource "aws_eks_node_group" "this" {
   node_group_name = "${var.project_name}-${var.environment}-nodes"
   node_role_arn   = var.eks_node_role_arn
 
-  subnet_ids = var.private_subnet_ids
+  subnet_ids = var.public_subnet_ids
 
   instance_types = [var.node_instance_type]
   capacity_type  = "ON_DEMAND"

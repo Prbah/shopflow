@@ -77,9 +77,10 @@ module "eks" {
   eks_cluster_role_arn = module.iam.eks_cluster_role_arn
   eks_node_role_arn    = module.iam.eks_node_role_arn
 
+  public_subnet_ids  = module.vpc.public_subnet_ids
   private_subnet_ids = module.vpc.private_subnet_ids
 
-  kubernetes_version = "1.33"
+  kubernetes_version = "1.37"
 
   node_instance_type = "t3.medium"
 

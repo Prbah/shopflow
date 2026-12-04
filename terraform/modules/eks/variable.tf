@@ -49,3 +49,9 @@ variable "max_size" {
   type    = number
   default = 2
 }
+
+
+variable "public_subnet_ids" {
+  description = "Public subnet IDs for EKS worker nodes"
+  type        = list(string)
+}
