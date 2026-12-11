@@ -4,12 +4,21 @@ kind: Kustomization
 namespace: shopflow
 
 resources:
-  - ns.yaml
-  - product.yaml
+  - storageclass.yaml
+  - namespace.yaml
+  - product-deployment.yaml
+  - product-service.yaml
+  - product-hpa.yaml
+  - product-config.yaml
+  - product-secret.yaml
   - order.yaml
   - payment.yaml
   - notification.yaml
   - nginx.yaml
+  - postgres-pvc.yaml
+  - postgres-statefulset.yaml
+  - postgres-headless-service.yaml
+  - postgres-service.yaml
 
 configMapGenerator:
   - name: nginx-config

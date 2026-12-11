@@ -1,3 +1,7 @@
+moved {
+  from = module.eks.aws_eks_addon.ebs_csi
+  to   = aws_eks_addon.ebs_csi
+}
 
 terraform {
   required_version = ">= 1.10.0"
@@ -25,7 +29,7 @@ provider "aws" {
 module "vpc" {
   source = "../../modules/vpc"
 
-  vpc_cidr     = "10.0.0.0/16"
+  vpc_id       = "vpc-01f6f9e2069698c48"
   environment  = "production"
   project_name = "shopflow"
 
@@ -54,17 +58,8 @@ module "iam" {
 }
 
 module "ecr" {
-  source = "../../modules/ecr"
-
-  project_name = "shopflow"
-
-  services = [
-    "product-service",
-    "order-service",
-    "payment-service",
-    "notification-service",
-    "nginx"
-  ]
+  source          = "../../modules/ecr"
+  repository_name = "shopflow-product"
 }
 
 
@@ -74,15 +69,16 @@ module "eks" {
   project_name = "shopflow"
   environment  = "production"
 
-  eks_cluster_role_arn = module.iam.eks_cluster_role_arn
-  eks_node_role_arn    = module.iam.eks_node_role_arn
+  eks_cluster_role_arn        = module.iam.eks_cluster_role_arn
+  eks_node_role_arn           = module.iam.eks_node_role_arn
+  cluster_public_access_cidrs = ["3.106.127.206/32"]
 
   public_subnet_ids  = module.vpc.public_subnet_ids
   private_subnet_ids = module.vpc.private_subnet_ids
 
   kubernetes_version = "1.37"
 
-  node_instance_type = "t3.medium"
+  node_instance_type = "c7i-flex.large"
 
   desired_size = 1
   min_size     = 1
@@ -94,3 +90,23 @@ module "eks" {
 }
 
 
+resource "aws_eks_pod_identity_association" "ebs_csi" {
+  cluster_name    = module.eks.cluster_name
+  namespace       = "kube-system"
+  service_account = "ebs-csi-controller-sa"
+  role_arn        = module.iam.ebs_csi_role_arn
+
+  depends_on = [
+    module.eks
+  ]
+}
+
+
+resource "aws_eks_addon" "ebs_csi" {
+  cluster_name = module.eks.cluster_name
+  addon_name   = "aws-ebs-csi-driver"
+
+  depends_on = [
+    aws_eks_pod_identity_association.ebs_csi
+  ]
+}
