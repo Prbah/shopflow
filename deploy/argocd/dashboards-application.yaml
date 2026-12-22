@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: shopflow-dashboards
+  namespace: argocd
+spec:
+  project: observability-project
+  source:
+    repoURL: https://github.com/Prbah/shopflow.git
+    targetRevision: feature/aws-eks-gitops
+    path: deploy/observability/dashboards
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

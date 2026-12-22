@@ -7,6 +7,7 @@ spec:
   description: Restricted project for ShopFlow observability
   sourceRepos:
     - https://prometheus-community.github.io/helm-charts
+    - https://github.com/Prbah/shopflow.git
   destinations:
     - server: https://kubernetes.default.svc
       namespace: monitoring
