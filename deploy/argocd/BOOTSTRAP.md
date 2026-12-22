@@ -33,10 +33,17 @@ kubectl apply -f deploy/argocd/observability-application.yaml
 
 Wait until the kube-prometheus-stack Application is healthy and the ServiceMonitor CRD is established.
 
-### 7. Deploy ShopFlow
+
+### 7. Install Grafana Dashboard
+
+kubectl apply -f deploy/argocd/dashboards-application.yaml
+
+Wait until the shopflow-dashboards Application is synced and healthy.
+
+### 8. Deploy ShopFlow
 kubectl apply -f deploy/argocd/application.yaml
 
-### 8. Verify Applications
+### 9. Verify Applications
 kubectl get applications -n argocd
 kubectl get pods -n external-secrets
 kubectl get pods -n shopflow
