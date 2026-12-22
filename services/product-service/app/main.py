@@ -1,3 +1,4 @@
+from prometheus_fastapi_instrumentator import Instrumentator
 from fastapi import FastAPI, HTTPException, Depends
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
@@ -8,6 +9,8 @@ from app import models
 from pydantic import ConfigDict
 
 app = FastAPI(title="ShopFlow Product Service", version="1.0.0")
+
+Instrumentator().instrument(app).expose(app)
 
 Base.metadata.create_all(bind=engine)
 

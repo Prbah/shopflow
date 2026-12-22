@@ -5,6 +5,7 @@ resources:
   - ../../base
   - external-secrets/secret-store.yaml
   - external-secrets/external-secret.yaml
+  - servicemonitor.yaml
 
 images:
   - name: shopflow-product-service

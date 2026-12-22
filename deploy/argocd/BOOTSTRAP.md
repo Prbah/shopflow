@@ -26,10 +26,17 @@ kubectl apply -f deploy/argocd/external-secrets-application.yaml
 
 Wait until ESO is healthy and its SecretStore and ExternalSecret CRDs are established.
 
-### 6. Deploy ShopFlow
+
+### 6. Install Observability Stack
+kubectl apply -f deploy/argocd/observability-project.yaml
+kubectl apply -f deploy/argocd/observability-application.yaml
+
+Wait until the kube-prometheus-stack Application is healthy and the ServiceMonitor CRD is established.
+
+### 7. Deploy ShopFlow
 kubectl apply -f deploy/argocd/application.yaml
 
-### 7. Verify Applications
+### 8. Verify Applications
 kubectl get applications -n argocd
 kubectl get pods -n external-secrets
 kubectl get pods -n shopflow
