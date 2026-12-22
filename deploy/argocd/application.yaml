@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: shopflow
+  namespace: argocd
+spec:
+  project: shopflow-project
+
+  source:
+    repoURL: https://github.com/Prbah/shopflow.git
+    targetRevision: feature/aws-eks-gitops
+    path: deploy/k8s/overlays/eks
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: shopflow
+
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

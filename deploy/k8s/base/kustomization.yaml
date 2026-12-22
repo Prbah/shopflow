@@ -10,7 +10,6 @@ resources:
   - product-service.yaml
   - product-hpa.yaml
   - product-config.yaml
-  - product-secret.yaml
   - order.yaml
   - payment.yaml
   - notification.yaml

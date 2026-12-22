@@ -3,6 +3,8 @@ kind: Kustomization
 
 resources:
   - ../../base
+  - external-secrets/secret-store.yaml
+  - external-secrets/external-secret.yaml
 
 images:
   - name: shopflow-product-service

@@ -71,7 +71,7 @@ module "eks" {
 
   eks_cluster_role_arn        = module.iam.eks_cluster_role_arn
   eks_node_role_arn           = module.iam.eks_node_role_arn
-  cluster_public_access_cidrs = ["3.106.127.206/32"]
+  cluster_public_access_cidrs = ["54.206.61.255/32"]
 
   public_subnet_ids  = module.vpc.public_subnet_ids
   private_subnet_ids = module.vpc.private_subnet_ids

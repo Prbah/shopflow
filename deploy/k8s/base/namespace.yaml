@@ -5,4 +5,4 @@ metadata:
   name: shopflow
   labels:
     app.kubernetes.io/part-of: shopflow
-    environment: development
+    environment: production

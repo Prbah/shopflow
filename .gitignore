@@ -21,3 +21,7 @@ crash.*.log
 # Kubernetes secrets
 deploy/k8s/overlays/*/secret.env
 deploy/k8s/overlays/*/secret.yaml
+
+# Terraform generated plans
+*.tfplan
+tfplan
