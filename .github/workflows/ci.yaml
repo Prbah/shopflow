@@ -10,6 +10,10 @@ on:
       - 'docker/**'
       - 'nginx/**'
       - '.github/workflows/**'
+      - 'terraform/**'
+      - 'deploy/k8s/**'
+      - 'deploy/helm/**'
+
   pull_request:
     branches:
       - main
@@ -19,6 +23,10 @@ on:
       - 'docker/**'
       - 'nginx/**'
       - '.github/workflows/**'
+      - 'terraform/**'
+      - 'deploy/k8s/**'
+      - 'deploy/helm/**'
+
 #permission provided for githubaction
 
 permissions:
@@ -39,6 +47,72 @@ jobs:
 
       - name: Scan for leaked secrets
         uses: gitleaks/gitleaks-action@v2
+
+
+  infrastructure-validation:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      # Terraform validation
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.5
+
+      - name: Check Terraform formatting
+        run: terraform fmt -check -recursive terraform/
+
+      - name: Initialize Terraform
+        run: terraform -chdir=terraform/environment/prod init -backend=false -input=false
+
+      - name: Validate Terraform
+        run: terraform -chdir=terraform/environment/prod validate
+
+      # Helm chart validation
+      - name: Setup Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: v3.22.2
+
+      - name: Lint and render AWS Load Balancer Controller
+        run: |
+          helm repo add eks https://aws.github.io/eks-charts
+          helm repo update
+
+          mkdir -p /tmp/helm-chart
+
+          helm pull eks/aws-load-balancer-controller \
+            --version 3.8.0 \
+            --untar \
+            --untardir /tmp/helm-chart
+
+          helm lint /tmp/helm-chart/aws-load-balancer-controller \
+            --values deploy/helm/aws-load-balancer-controller/values.yaml
+
+          helm template aws-load-balancer-controller \
+            /tmp/helm-chart/aws-load-balancer-controller \
+            --namespace kube-system \
+            --values deploy/helm/aws-load-balancer-controller/values.yaml \
+            > /tmp/alb-controller-rendered.yaml
+
+      # Kubernetes manifest validation
+      - name: Setup kubectl
+        uses: azure/setup-kubectl@v4
+        with:
+          version: v1.34.0
+
+      - name: Validate Kubernetes manifests
+        run: |
+          kubectl kustomize deploy/k8s/overlays/eks > /tmp/shopflow-rendered.yaml
+
+
+
 
 
   nginx:
