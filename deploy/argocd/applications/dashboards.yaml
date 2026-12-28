@@ -7,7 +7,7 @@ spec:
   project: observability-project
   source:
     repoURL: https://github.com/Prbah/shopflow.git
-    targetRevision: feature/aws-eks-gitops
+    targetRevision: main
     path: deploy/observability/dashboards
   destination:
     server: https://kubernetes.default.svc

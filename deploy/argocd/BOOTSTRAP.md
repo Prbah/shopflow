@@ -1,21 +1,27 @@
 # ArgoCD Bootstrap – ShopFlow
-
 ## Prerequisites
 - EKS cluster is available.
 - kubectl is configured for the target EKS cluster.
 - GitHub repository is accessible.
 
-## Installation
-
 ### 1. Create namespace
-kubectl create namespace argocd
 
-### 2. Render and install ArgoCD
+kubectl create namespace argocd --dry-run=client -o yaml | kubectl apply -f -
+
+### 2. Install ArgoCD
+
 kubectl apply -k deploy/argocd/install
 
-### 3. Verify ArgoCD
-kubectl get pods -n argocd
-kubectl get svc -n argocd
+### 3. Wait for ArgoCD readiness
+
+kubectl wait --for=condition=Established \
+  crd/applications.argoproj.io \
+  crd/appprojects.argoproj.io \
+  --timeout=120s
+
+kubectl rollout status deployment/argocd-server -n argocd --timeout=300s
+kubectl rollout status deployment/argocd-repo-server -n argocd --timeout=300s
+kubectl rollout status statefulset/argocd-application-controller -n argocd --timeout=300s
 
 ### 4. Apply AppProjects
 kubectl apply -f deploy/argocd/projects/platform-project.yaml
@@ -26,6 +32,11 @@ kubectl apply -f deploy/argocd/projects/observability-project.yaml
 kubectl apply -f deploy/argocd/applications/external-secrets.yaml
 
 Wait until ESO is healthy and its SecretStore and ExternalSecret CRDs are established.
+
+kubectl wait --for=condition=Established \
+  crd/secretstores.external-secrets.io \
+  crd/externalsecrets.external-secrets.io \
+  --timeout=300s
 
 
 ### 6. Install Observability Stack
@@ -38,6 +49,12 @@ Wait until the kube-prometheus-stack Application is healthy and these CRDs are e
 
 - ServiceMonitor
 - PrometheusRule
+
+kubectl wait --for=condition=Established \
+  crd/servicemonitors.monitoring.coreos.com \
+  crd/prometheusrules.monitoring.coreos.com \
+  --timeout=300s
+
 
 ### 7. Install Grafana Dashboard
 
