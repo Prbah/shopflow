@@ -27,8 +27,20 @@ kubectl rollout status statefulset/argocd-application-controller -n argocd --tim
 kubectl apply -f deploy/argocd/projects/platform-project.yaml
 kubectl apply -f deploy/argocd/projects/shopflow-project.yaml
 kubectl apply -f deploy/argocd/projects/observability-project.yaml
+kubectl apply -f deploy/argocd/projects/cluster-addons-project.yaml
 
-### 5. Install External Secrets first
+### 5. Install Metrics Server
+
+kubectl apply -f deploy/argocd/applications/metrics-server.yaml
+
+kubectl rollout status deployment/metrics-server -n kube-system --timeout=300s
+kubectl wait --for=condition=Available apiservice/v1beta1.metrics.k8s.io --timeout=300s
+
+Verify resource metrics:
+
+kubectl top nodes
+
+### 6. Install External Secrets first
 kubectl apply -f deploy/argocd/applications/external-secrets.yaml
 
 Wait until ESO is healthy and its SecretStore and ExternalSecret CRDs are established.
@@ -39,7 +51,7 @@ kubectl wait --for=condition=Established \
   --timeout=300s
 
 
-### 6. Install Observability Stack
+### 7. Install Observability Stack
 
 ```bash
 kubectl apply -f deploy/argocd/applications/observability.yaml
@@ -56,7 +68,7 @@ kubectl wait --for=condition=Established \
   --timeout=300s
 
 
-### 7. Install Grafana Dashboard
+### 8. Install Grafana Dashboard
 
 ```bash
 kubectl apply -f deploy/argocd/applications/dashboards.yaml
@@ -64,7 +76,7 @@ kubectl apply -f deploy/argocd/applications/dashboards.yaml
 
 Wait until the shopflow-dashboards Application is synced and healthy.
 
-### 8. Install Prometheus Alerts
+### 9. Install Prometheus Alerts
 
 ```bash
 kubectl apply -f deploy/argocd/applications/alerts.yaml
@@ -72,13 +84,13 @@ kubectl apply -f deploy/argocd/applications/alerts.yaml
 
 Wait until the shopflow-alerts Application is synced and healthy.
 
-### 9. Deploy ShopFlow
+### 10. Deploy ShopFlow
 
 ```bash
 kubectl apply -f deploy/argocd/applications/shopflow.yaml
 ```
 
-### 10. Verify Applications
+### 11. Verify Applications
 
 ```bash
 kubectl get applications -n argocd
