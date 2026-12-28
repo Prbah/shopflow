@@ -13,6 +13,7 @@ on:
       - 'terraform/**'
       - 'deploy/k8s/**'
       - 'deploy/helm/**'
+      - 'deploy/argocd/**'
 
   pull_request:
     branches:
@@ -26,7 +27,7 @@ on:
       - 'terraform/**'
       - 'deploy/k8s/**'
       - 'deploy/helm/**'
-
+      - 'deploy/argocd/**'
 #permission provided for githubaction
 
 permissions:
