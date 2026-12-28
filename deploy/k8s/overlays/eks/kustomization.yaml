@@ -6,6 +6,7 @@ resources:
   - external-secrets/secret-store.yaml
   - external-secrets/external-secret.yaml
   - servicemonitor.yaml
+  - ingress.yaml
 
 images:
   - name: shopflow-product-service

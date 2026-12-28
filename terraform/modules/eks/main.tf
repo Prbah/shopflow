@@ -103,3 +103,16 @@ resource "aws_eks_addon" "pod_identity_agent" {
 }
 
 
+
+###ALB pod identity associations:
+
+resource "aws_eks_pod_identity_association" "alb_controller" {
+  cluster_name    = aws_eks_cluster.this.name
+  namespace       = "kube-system"
+  service_account = "aws-load-balancer-controller"
+  role_arn        = var.alb_controller_role_arn
+
+  depends_on = [
+    aws_eks_addon.pod_identity_agent
+  ]
+}

@@ -61,3 +61,10 @@ variable "cluster_public_access_cidrs" {
   type        = list(string)
   description = "Trusted public IP CIDRs allowed to access EKS API"
 }
+
+
+variable "alb_controller_role_arn" {
+  description = "IAM role ARN for AWS Load Balancer Controller"
+  type        = string
+}
+

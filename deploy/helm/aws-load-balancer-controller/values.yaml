@@ -1,0 +1,10 @@
+clusterName: shopflow-production-eks
+region: ap-southeast-2
+vpcId: vpc-01f6f9e2069698c48
+
+replicaCount: 2
+
+serviceAccount:
+  create: true
+  name: aws-load-balancer-controller
+  automountServiceAccountToken: true
