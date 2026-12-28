@@ -15,16 +15,16 @@ resources:
 images:
 - name: shopflow-nginx
   newName: 390663897243.dkr.ecr.ap-southeast-2.amazonaws.com/shopflow-product
-  newTag: nginx-1e5d144bf074147fb79be3bb77e9e007ed766b1c
+  newTag: nginx-200b32fdd5e0eefd2ac84e3ae762c27b81f041ec
 - name: shopflow-notification-service
   newName: 390663897243.dkr.ecr.ap-southeast-2.amazonaws.com/shopflow-product
-  newTag: notification-service-1e5d144bf074147fb79be3bb77e9e007ed766b1c
+  newTag: notification-service-200b32fdd5e0eefd2ac84e3ae762c27b81f041ec
 - name: shopflow-order-service
   newName: 390663897243.dkr.ecr.ap-southeast-2.amazonaws.com/shopflow-product
-  newTag: order-service-1e5d144bf074147fb79be3bb77e9e007ed766b1c
+  newTag: order-service-200b32fdd5e0eefd2ac84e3ae762c27b81f041ec
 - name: shopflow-payment-service
   newName: 390663897243.dkr.ecr.ap-southeast-2.amazonaws.com/shopflow-product
-  newTag: payment-service-1e5d144bf074147fb79be3bb77e9e007ed766b1c
+  newTag: payment-service-200b32fdd5e0eefd2ac84e3ae762c27b81f041ec
 - name: shopflow-product-service
   newName: 390663897243.dkr.ecr.ap-southeast-2.amazonaws.com/shopflow-product
-  newTag: product-service-1e5d144bf074147fb79be3bb77e9e007ed766b1c
+  newTag: product-service-200b32fdd5e0eefd2ac84e3ae762c27b81f041ec
