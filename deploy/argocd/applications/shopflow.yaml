@@ -8,7 +8,7 @@ spec:
 
   source:
     repoURL: https://github.com/Prbah/shopflow.git
-    targetRevision: feature/aws-eks-gitops
+    targetRevision: main
     path: deploy/k8s/overlays/eks
 
   destination:

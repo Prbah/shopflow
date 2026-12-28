@@ -12,9 +12,6 @@ spec:
   destinations:
     - server: https://kubernetes.default.svc
       namespace: external-secrets
-    - server: https://kubernetes.default.svc
-      namespace: shopflow
-
 
   namespaceResourceWhitelist:
     - group: apps
