@@ -1,16 +1,16 @@
-variable "vpc_cidr" {
-  description = "CIDR block for the ShopFlow VPC"
+variable "vpc_id" {
+  description = "Existing ShopFlow VPC ID"
   type        = string
 }
 
 variable "environment" {
-  description = "Environment name (production)"
+  description = "Environment name"
   type        = string
   default     = "production"
 }
 
 variable "project_name" {
-  description = "Name of the project"
+  description = "Project name"
   type        = string
   default     = "shopflow"
 }

@@ -1,9 +1,12 @@
 from uuid import uuid4
 
+from prometheus_fastapi_instrumentator import Instrumentator
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 app = FastAPI(title="ShopFlow Payment Service")
+
+Instrumentator().instrument(app).expose(app)
 
 payments = {}
 

@@ -1,8 +1,11 @@
+from prometheus_fastapi_instrumentator import Instrumentator
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from uuid import uuid4
 
 app = FastAPI(title="ShopFlow Order Service")
+
+Instrumentator().instrument(app).expose(app)
 
 orders = {}
 

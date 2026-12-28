@@ -14,7 +14,7 @@ resource "aws_eks_cluster" "this" {
 
     endpoint_public_access  = true
     endpoint_private_access = true
-    public_access_cidrs     = ["32.236.80.17/32"]
+    public_access_cidrs     = var.cluster_public_access_cidrs
   }
 
   tags = {
@@ -33,7 +33,7 @@ resource "aws_eks_node_group" "this" {
   node_group_name = "${var.project_name}-${var.environment}-nodes"
   node_role_arn   = var.eks_node_role_arn
 
-  subnet_ids = var.public_subnet_ids
+  subnet_ids = var.private_subnet_ids
 
   instance_types = [var.node_instance_type]
   capacity_type  = "ON_DEMAND"
@@ -55,7 +55,8 @@ resource "aws_eks_node_group" "this" {
   }
 
   depends_on = [
-    aws_eks_cluster.this
+    aws_eks_cluster.this,
+    aws_eks_addon.vpc_cni
   ]
 }
 
@@ -89,5 +90,29 @@ resource "aws_eks_addon" "kube_proxy" {
 
   depends_on = [
     aws_eks_node_group.this
+  ]
+}
+
+resource "aws_eks_addon" "pod_identity_agent" {
+  cluster_name = aws_eks_cluster.this.name
+  addon_name   = "eks-pod-identity-agent"
+
+  depends_on = [
+    aws_eks_node_group.this
+  ]
+}
+
+
+
+###ALB pod identity associations:
+
+resource "aws_eks_pod_identity_association" "alb_controller" {
+  cluster_name    = aws_eks_cluster.this.name
+  namespace       = "kube-system"
+  service_account = "aws-load-balancer-controller"
+  role_arn        = var.alb_controller_role_arn
+
+  depends_on = [
+    aws_eks_addon.pod_identity_agent
   ]
 }

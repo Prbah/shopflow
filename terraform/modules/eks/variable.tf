@@ -32,7 +32,7 @@ variable "kubernetes_version" {
 variable "node_instance_type" {
   description = "EC2 instance type for worker nodes"
   type        = string
-  default     = "t3.medium"
+  default     = "c7i-flex.large"
 }
 
 variable "desired_size" {
@@ -55,3 +55,16 @@ variable "public_subnet_ids" {
   description = "Public subnet IDs for EKS worker nodes"
   type        = list(string)
 }
+
+
+variable "cluster_public_access_cidrs" {
+  type        = list(string)
+  description = "Trusted public IP CIDRs allowed to access EKS API"
+}
+
+
+variable "alb_controller_role_arn" {
+  description = "IAM role ARN for AWS Load Balancer Controller"
+  type        = string
+}
+
